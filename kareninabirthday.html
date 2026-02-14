@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Karenina Syahrani Simatauw!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* --- GLOBAL STYLES & VARIABLES --- */
+        :root {
+            --bg-color: #121212;
+            --text-color: #f0f0f0;
+            --accent-color: #e91e63; /* Neon Magenta */
+            --accent-color-glow: #e91e6355;
+            --font-main: 'Poppins', sans-serif;
+            --font-display: 'Playfair Display', serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        h1, h2 {
+            font-family: var(--font-display);
+            font-weight: 700;
+        }
+
+        /* --- SECTIONS --- */
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- HERO SECTION --- */
+        #hero {
+            background: linear-gradient(rgba(18, 18, 18, 0.7), rgba(18, 18, 18, 0.7)), url('https://images.unsplash.com/photo-1464802686167-b939a6910659?q=80&w=1600') no-repeat center center/cover;
+            position: relative;
+        }
+
+        #hero h1 {
+            font-size: clamp(2.5rem, 7vw, 5rem);
+            color: var(--text-color);
+            text-shadow: 0 0 15px var(--accent-color-glow);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px var(--accent-color-glow), 0 0 20px var(--accent-color-glow); }
+            to { text-shadow: 0 0 20px var(--accent-color-glow), 0 0 30px var(--accent-color); }
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-top: 10px;
+            letter-spacing: 2px;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-20px); }
+            60% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        /* --- MAIN WISH SECTION --- */
+        #main-wish h2 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 20px;
+        }
+        #main-wish p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        .cake-illustration {
+            font-size: 5rem;
+            margin: 30px 0;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* --- MARK LEE TRIBUTE --- */
+        #tribute {
+            background-color: #1a1a1a;
+        }
+        #tribute .container {
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            gap: 30px; 
+        }
+        #tribute .tribute-content {
+            flex: 1; 
+        }
+        #tribute h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+        #tribute p {
+            font-style: italic;
+            max-width: 800px;
+        }
+        .stage-icon {
+            font-size: 4rem;
+            color: var(--accent-color);
+            margin-top: 20px;
+        }
+        
+        .mark-lee-photo-container {
+            margin-top: 20px;
+        }
+        .mark-lee-photo {
+            max-width: 350px;
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(233, 30, 99, 0.4);
+            border: 3px solid rgba(233, 30, 99, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .mark-lee-photo:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 50px rgba(233, 30, 99, 0.6);
+        }
+
+        @media (min-width: 768px) {
+            #tribute .container {
+                flex-direction: row;
+                text-align: left;
+            }
+            #tribute .tribute-content {
+                max-width: 50%;
+            }
+            .mark-lee-photo-container {
+                margin-top: 0;
+            }
+        }
+
+        /* --- INTERACTIVE WISH --- */
+        #interactive-wish h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        .cake-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            margin-top: 40px;
+        }
+        .candle {
+            width: 30px;
+            height: 80px;
+            background: linear-gradient(to bottom, #f4e4c1, #e8d4a1);
+            margin: 0 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.2s;
+        }
+        .candle:hover {
+            transform: scale(1.1);
+        }
+        .flame {
+            width: 25px;
+            height: 30px;
+            background: radial-gradient(circle, #fff 0%, #ffeb3b 30%, #ff9800 60%, transparent 80%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: absolute;
+            top: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.5s;
+            animation: flicker 1.5s infinite;
+        }
+        .candle.lit .flame {
+            opacity: 1;
+        }
+        @keyframes flicker {
+            0%, 100% { transform: translateX(-50%) scale(1) rotate(-2deg); }
+            50% { transform: translateX(-50%) scale(1.1) rotate(2deg); }
+        }
+
+        #final-message {
+            margin-top: 40px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--accent-color);
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.8s ease-out;
+        }
+        #final-message.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 40px 20px;
+            text-align: center;
+            font-size: 0.9rem;
+            border-top: 1px solid #333;
+        }
+        footer strong {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <section id="hero">
+        <div class="container">
+            <h1>Karenina Syahrani Simatauw</h1>
+            <p class="subtitle">A Star-Lit Celebration</p>
+        </div>
+        <div class="scroll-indicator">⬇</div>
+    </section>
+
+    <section id="main-wish">
+        <div class="container">
+            <h2>Happy Birthday!</h2>
+            <div class="cake-illustration">🎂</div>
+            <p>
+                Semoga hari ini yang dimana merupakan hari lahirmu dipenuhi dengan tawa, kebahagiaan, dan semua hal yang kamu cintai. 
+                Ini adalah hari spesial untuk merayakan dirimu yang luar biasa. 
+                Selamat ulang tahun, Karenina!
+            </p>
+        </div>
+    </section>
+
+    <section id="tribute">
+        <div class="container">
+            <div class="tribute-content">
+                <h2>May Your Day Shine as Bright as the Stage</h2>
+                <p>
+                    "Just like a certain someone from NCT who shines with passion and talent, 
+                    may your year ahead be filled with incredible performances, 
+                    successful endeavors, and moments that make you feel like the star of your own show."
+                </p>
+                <div class="stage-icon">🎤</div>
+            </div>
+            <div class="mark-lee-photo-container">
+                <img src="mark.jpg" alt="Mark Lee holding flowers" class="mark-lee-photo">
+            </div>
+        </div>
+    </section>
+
+    <section id="interactive-wish">
+        <div class="container">
+            <h2>Now, Make A Wish</h2>
+            <p>Click the candles to light them up.</p>
+            <div class="cake-container">
+                <div class="candle" data-candle="1"><div class="flame"></div></div>
+                <div class="candle" data-candle="2"><div class="flame"></div></div>
+                <div class="candle" data-candle="3"><div class="flame"></div></div>
+                <div class="candle" data-candle="4"><div class="flame"></div></div>
+                <div class="candle" data-candle="5"><div class="flame"></div></div>
+            </div>
+            <div id="final-message">
+                Your wish has been sent to the universe. ✨
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>With all the love in the world,</p>
+        <strong>depunggg</strong>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section');
+            const observerOptions = {
+                root: null,
+                threshold: 0.1,
+                rootMargin: '0px'
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+            const candles = document.querySelectorAll('.candle');
+            const finalMessage = document.getElementById('final-message');
+            let litCandlesCount = 0;
+            const totalCandles = candles.length;
+
+            candles.forEach(candle => {
+                candle.addEventListener('click', () => {
+                    if (!candle.classList.contains('lit')) {
+                        candle.classList.add('lit');
+                        litCandlesCount++;
+                        
+                        if (litCandlesCount === totalCandles) {
+                            setTimeout(() => {
+                                finalMessage.classList.add('show');
+                            }, 500);
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
